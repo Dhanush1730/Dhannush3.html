@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suguna P — Professional Animated Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1:#0b0b15;
+      --bg2:#151528;
+      --fg:#fff;
+      --accent:#a066ff;
+      --pink:#ff4fa3;
+      --cyan:#33e1ff;
+      --muted:#b2b8c6;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family:"Inter",sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--fg);
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* background gradient lights */
+    .light{
+      position:fixed;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      filter:blur(150px);
+      opacity:0.4;
+      animation:moveLight 20s ease-in-out infinite alternate;
+      z-index:-1;
+    }
+    .violet{background:var(--accent);top:10%;left:10%;}
+    .pink{background:var(--pink);top:60%;right:10%;animation-delay:5s;}
+    .cyan{background:var(--cyan);bottom:0;left:50%;animation-delay:10s;}
+
+    @keyframes moveLight{
+      0%{transform:translate(0,0);}
+      100%{transform:translate(80px,-80px);}
+    }
+
+    /* Navbar */
+    nav{
+      position:fixed;
+      top:0;left:0;width:100%;
+      background:rgba(15,15,30,0.8);
+      backdrop-filter:blur(10px);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:15px 40px;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+    .logo{
+      font-weight:700;
+      font-size:1.3em;
+      color:var(--accent);
+      text-shadow:0 0 10px var(--accent);
+      cursor:pointer;
+    }
+    .menu{
+      display:flex;
+      gap:25px;
+    }
+    .menu a{
+      color:var(--fg);
+      text-decoration:none;
+      font-weight:500;
+      transition:.3s;
+    }
+    .menu a:hover{
+      color:var(--pink);
+      text-shadow:0 0 8px var(--pink);
+    }
+
+    /* Header / Hero */
+    header{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      padding:140px 20px 100px;
+      gap:40px;
+      position:relative;
+    }
+    .photo-box{
+      width:220px;height:220px;border-radius:50%;
+      border:3px solid var(--accent);
+      overflow:hidden;
+      box-shadow:0 0 25px var(--accent);
+      animation:glow 3s infinite ease-in-out;
+    }
+    @keyframes glow{
+      0%,100%{box-shadow:0 0 10px var(--accent);}
+      50%{box-shadow:0 0 25px var(--accent);}
+    }
+    .photo-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .header-text{text-align:left;max-width:400px;}
+    h1{margin:0;font-size:2.6em;text-shadow:0 0 10px var(--accent);}
+    h2{margin-top:6px;color:var(--muted);}
+    .resume-btn{
+      display:inline-block;
+      margin-top:15px;
+      background:linear-gradient(90deg,var(--accent),var(--pink));
+      color:#fff;
+      font-weight:600;
+      padding:10px 22px;
+      border-radius:10px;
+      text-decoration:none;
+      box-shadow:0 0 15px rgba(255,79,163,0.5);
+      transition:.3s;
+    }
+    .resume-btn:hover{
+      box-shadow:0 0 30px var(--pink);
+      transform:scale(1.05);
+    }
+
+    main{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:40px;
+      padding-bottom:80px;
+    }
+    section{scroll-margin-top:90px;position:relative;}
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(8px);
+      padding:30px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.1);
+      width:min(1000px,90%);
+      box-shadow:0 0 20px rgba(255,255,255,0.05);
+      transition:0.4s;
+    }
+    .card:hover{
+      box-shadow:0 0 30px rgba(255,255,255,0.15);
+      transform:translateY(-5px);
+    }
+
+    h3{
+      margin-top:0;
+      text-shadow:0 0 10px var(--accent);
+      position:relative;
+    }
+
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+    .tag{
+      background:rgba(255,255,255,0.08);
+      padding:6px 14px;
+      border-radius:999px;
+      transition:.3s;
+    }
+    .tag:hover{background:linear-gradient(90deg,var(--accent),var(--pink));color:#fff;transform:scale(1.05);}
+
+    /* Contact form fixed colors */
+    form{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+    form input, form textarea{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.2);
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      outline:none;
+      resize:none;
+      transition:0.3s;
+    }
+    form input::placeholder,form textarea::placeholder{color:#aaa;}
+    form input:focus,form textarea:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 10px var(--accent);
+    }
+
+    form button{
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      background:linear-gradient(90deg,var(--accent),var(--pink));
+      color:#fff;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+    }
+    form button:hover{
+      box-shadow:0 0 15px var(--pink);
+      transform:scale(1.05);
+    }
+
+    footer{text-align:center;padding:40px;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <!-- background lights -->
+  <div class="light violet"></div>
+  <div class="light pink"></div>
+  <div class="light cyan"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo" onclick="scrollToSection('home')">Suguna P</div>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header id="home">
+    <div class="photo-box">
+      <img src="C:\Users\DHANUSH\Downloads\WhatsApp Image 2025-10-27 at 1.13.04 PM.jpeg" alt="Suguna P">
+    </div>
+    <div class="header-text">
+      <h1>Suguna P</h1>
+      <h2>Creative Front-End Developer & Designer</h2>
+      <a href="C:\Users\DHANUSH\Downloads\Sugu Resume.pdf" class="resume-btn" target="_blank">Resume</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="card">
+      <h3>About Me</h3>
+      <p>Hello! I'm <strong>Suguna P</strong>, a passionate front-end developer who loves building beautiful, responsive websites. I blend creativity and code to craft interactive experiences that inspire users.</p>
+    </section>
+
+    <section id="skills" class="card">
+      <h3>Skills</h3>
+      <div class="skills-list">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        <span class="tag">React</span><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span>
+      </div>
+    </section>
+
+    <section id="education" class="card">
+      <h3>Education</h3>
+      <ul>
+        <li><strong>B.Tech (IT)</strong> – Jaya Engineering College, Chennai <br><span style="color:var(--muted)">2022–Present</span></li>
+        <li><strong>HSC</strong> – Sacred Heart Matric. Hr. Sec. School, Thiruvallur <br><span style="color:var(--muted)">2021</span></li>
+        <li><strong>SSLC</strong> – Sacred Heart Matric. Hr. Sec. School, Thiruvallur <br><span style="color:var(--muted)">2019</span></li>
+      </ul>
+    </section>
+
+    <section id="projects" class="card">
+      <h3>Projects</h3>
+      <ul>
+        <li><strong>Fresh Basket</strong> – Built a responsive grocery shopping app using HTML, CSS, JavaScript.</li>
+        <li><strong>Online Lawyer Management</strong> – Created a PHP + SQL system for clients, cases, and appointments.</li>
+        <li><strong>Profile Card</strong> – Showcasing user information, social links, and hover effects for enhanced UI.</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="card">
+      <h3>Contact</h3>
+      <p>
+        Email: <a href="mailto:sugunaprathap3084@gmail.com" style="color:var(--pink);text-decoration:none;"><strong>sugunaprathap3084@gmail.com</strong></a><br>
+        Phone: <a href="tel:+916381409982" style="color:var(--pink);text-decoration:none;"><strong>+91 6381409982</strong></a><br>
+        GitHub: <a href="https://github.com/sugunaprathap" style="color:var(--pink);text-decoration:none;"><strong>github.com/sugunaprathap</strong></a><br>
+        LinkedIn: <a href="https://www.linkedin.com/in/suguna-p-b376552a5/" style="color:var(--pink);text-decoration:none;"><strong>linkedin.com/in/suguna-p-b376552a5</strong></a><br>
+        Location: <strong style="color:var(--pink)">Thiruvallur, Tamil Nadu</strong>
+      </p>
+
+      <form onsubmit="event.preventDefault();alert('Message sent successfully!');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2025 Suguna P — All Rights Reserved.</footer>
+
+  <script>
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth"});
+    }
+  </script>
+</body>
+</html>
